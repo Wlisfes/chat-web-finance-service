@@ -493,3 +493,10 @@ curl -fsS http://127.0.0.1:3010/health
 
 - 变更内容：保留既有 Finance Nacos 配置，仅追加 `feign.gateway` 和 `gateway.principal` 缺失节点，使最新共享鉴权链路可以启动。
 - 影响机器：`chat-home-server`；不修改既有数据库、Redis、服务凭据及注释。
+
+### 本机部署网络边界
+
+- GitHub 托管任务负责源码检出、验证、镜像构建和部署文件编码，构建状态保留在 GitHub Actions。
+- `chat-home-server` 自托管部署任务禁止使用 `actions/checkout`，也不得从 `codeload.github.com` 下载源码或 Action。
+- 本机部署任务只接收 GitHub 构建任务输出的镜像引用和部署文件内容，然后从 GHCR 拉取镜像并执行本机 Docker 部署。
+- 本机任务权限固定为 `contents: none`、`packages: read`，避免 Actions 为读取仓库隐式准备源码。
